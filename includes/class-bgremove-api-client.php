@@ -372,7 +372,7 @@ class Bgremove_Api_Client {
 				'Authorization'     => 'Bearer ' . $this->api_key,
 				'Accept'            => $raw ? '*/*' : 'application/json',
 				'User-Agent'        => 'bgremove-for-woocommerce/' . BGREMOVE_VERSION,
-				'X-Bgremove-Client' => 'woocommerce/' . BGREMOVE_VERSION,
+				'X-Bgremove-Client' => 'wordpress/' . BGREMOVE_VERSION,
 			),
 			isset( $args['headers'] ) && is_array( $args['headers'] ) ? $args['headers'] : array()
 		);

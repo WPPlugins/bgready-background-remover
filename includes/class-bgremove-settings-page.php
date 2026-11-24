@@ -28,6 +28,7 @@ class Bgremove_Settings_Page extends WC_Settings_Page {
 		$this->label = __( 'bgready', 'bgready-background-remover' );
 		parent::__construct();
 
+		add_action( 'woocommerce_admin_field_bgremove_connect', array( $this, 'render_connect_field' ) );
 		add_action( 'woocommerce_admin_field_bgremove_api_key', array( $this, 'render_api_key_field' ) );
 		add_action( 'woocommerce_admin_field_bgremove_keep_original', array( $this, 'render_keep_original_field' ) );
 		add_action( 'woocommerce_admin_field_bgremove_test_connection', array( $this, 'render_test_connection_field' ) );
@@ -58,28 +59,19 @@ class Bgremove_Settings_Page extends WC_Settings_Page {
 	public function get_settings(): array {
 		return array(
 			array(
-				'title' => __( 'bgready API', 'bgready-background-remover' ),
+				'title' => __( 'Connect bgready', 'bgready-background-remover' ),
 				'type'  => 'title',
 				'desc'  => sprintf(
 					/* translators: 1: terms URL 2: privacy URL */
-					__( 'Connect your shop to bgready Studio AI (api.bgready.com). Saving an API key and processing images sends product image files and render options to bgready. No calls are made until you add a key. <a href="%1$s" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="%2$s" target="_blank" rel="noopener noreferrer">Privacy</a>', 'bgready-background-remover' ),
+					__( 'Connect your shop to bgready Studio AI (api.bgready.com). One-click Connect creates a free site account (25 credits) after you consent. Processing images sends product photos and render options to bgready. <a href="%1$s" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="%2$s" target="_blank" rel="noopener noreferrer">Privacy</a>', 'bgready-background-remover' ),
 					'https://bgready.com/terms/',
 					'https://bgready.com/privacy/'
 				),
-				'id'    => 'bgremove_api_options',
+				'id'    => 'bgremove_connect_options',
 			),
 			array(
-				'title' => __( 'API key', 'bgready-background-remover' ),
-				'type'  => 'bgremove_api_key',
-				'id'    => Bgremove_Settings::OPTION_API_KEY,
-			),
-			array(
-				'title'   => __( 'API base URL', 'bgready-background-remover' ),
-				'desc'    => __( 'Default: https://api.bgready.com/api/v1', 'bgready-background-remover' ),
-				'id'      => Bgremove_Settings::OPTION_BASE_URL,
-				'type'    => 'text',
-				'default' => Bgremove_Api_Client::DEFAULT_BASE_URL,
-				'css'     => 'min-width:400px;',
+				'type' => 'bgremove_connect',
+				'id'   => 'bgremove_connect',
 			),
 			array(
 				'type' => 'bgremove_test_connection',
@@ -95,7 +87,30 @@ class Bgremove_Settings_Page extends WC_Settings_Page {
 			),
 			array(
 				'type' => 'sectionend',
-				'id'   => 'bgremove_api_options',
+				'id'   => 'bgremove_connect_options',
+			),
+			array(
+				'title' => __( 'Advanced', 'bgready-background-remover' ),
+				'type'  => 'title',
+				'desc'  => __( 'Manual API key and custom API base URL. Use this when automatic Connect is unavailable (localhost, staging behind auth, or intranet).', 'bgready-background-remover' ),
+				'id'    => 'bgremove_advanced_options',
+			),
+			array(
+				'title' => __( 'API key', 'bgready-background-remover' ),
+				'type'  => 'bgremove_api_key',
+				'id'    => Bgremove_Settings::OPTION_API_KEY,
+			),
+			array(
+				'title'   => __( 'API base URL', 'bgready-background-remover' ),
+				'desc'    => __( 'Default: https://api.bgready.com/api/v1', 'bgready-background-remover' ),
+				'id'      => Bgremove_Settings::OPTION_BASE_URL,
+				'type'    => 'text',
+				'default' => Bgremove_Api_Client::DEFAULT_BASE_URL,
+				'css'     => 'min-width:400px;',
+			),
+			array(
+				'type' => 'sectionend',
+				'id'   => 'bgremove_advanced_options',
 			),
 			array(
 				'title' => __( 'Automatic processing', 'bgready-background-remover' ),
@@ -335,7 +350,68 @@ class Bgremove_Settings_Page extends WC_Settings_Page {
 	}
 
 	/**
-	 * Custom API key field (masked).
+	 * One-click Connect (consent + provision) or connected status.
+	 *
+	 * @param array<string, mixed> $value Field.
+	 */
+	public function render_connect_field( array $value ): void {
+		$has_key = '' !== Bgremove_Settings::get_api_key();
+		$site    = Bgremove_Provision::site_url_for_provision();
+		$signup  = 'https://bgready.com/accounts/signup/?site_url=' . rawurlencode( $site );
+		$user    = wp_get_current_user();
+		$email   = $user && $user->user_email ? (string) $user->user_email : '';
+		?>
+		<tr valign="top">
+			<th scope="row" class="titledesc">
+				<?php echo esc_html__( 'Account', 'bgready-background-remover' ); ?>
+			</th>
+			<td class="forminp">
+				<div id="bgremove-connect-panel" class="bgremove-connect-panel">
+					<?php if ( $has_key ) : ?>
+						<p id="bgremove-connect-status" class="bgremove-connect-status is-ok">
+							<?php echo esc_html__( 'Connected to bgready. Use Test connection below to refresh your balance.', 'bgready-background-remover' ); ?>
+						</p>
+						<p>
+							<button type="button" class="button" id="bgremove-disconnect">
+								<?php echo esc_html__( 'Disconnect', 'bgready-background-remover' ); ?>
+							</button>
+						</p>
+					<?php else : ?>
+						<p class="description">
+							<?php echo esc_html__( 'Connect creates a free bgready account for this site (25 credits). No API key to paste. Nothing is sent until you click the button below.', 'bgready-background-remover' ); ?>
+						</p>
+						<div class="bgremove-connect-consent" style="margin:12px 0;padding:12px;border:1px solid #c3c4c7;background:#fff;">
+							<p><strong><?php echo esc_html__( 'What will be sent to bgready', 'bgready-background-remover' ); ?></strong></p>
+							<ul style="list-style:disc;margin-left:1.25em;">
+								<li><?php echo esc_html( sprintf( /* translators: %s: site URL */ __( 'Site URL: %s', 'bgready-background-remover' ), $site ) ); ?></li>
+								<li><?php echo esc_html( sprintf( /* translators: %s: admin email */ __( 'Admin email (contact only): %s', 'bgready-background-remover' ), $email ? $email : __( '(none)', 'bgready-background-remover' ) ) ); ?></li>
+								<li><?php echo esc_html__( 'WordPress, WooCommerce, and plugin versions, plus site locale', 'bgready-background-remover' ); ?></li>
+							</ul>
+							<label for="bgremove_connect_consent">
+								<input type="checkbox" id="bgremove_connect_consent" value="1" />
+								<?php echo esc_html__( 'I agree to share these details and create a free bgready account for this site.', 'bgready-background-remover' ); ?>
+							</label>
+						</div>
+						<p>
+							<button type="button" class="button button-primary" id="bgremove-connect" disabled>
+								<?php echo esc_html__( 'Connect bgready (free, 25 credits)', 'bgready-background-remover' ); ?>
+							</button>
+						</p>
+						<p id="bgremove-connect-result" class="description" aria-live="polite"></p>
+						<p class="description" id="bgremove-connect-manual-hint" hidden>
+							<?php echo esc_html__( 'This site could not be verified automatically (localhost, staging behind auth, or private network).', 'bgready-background-remover' ); ?>
+							<a href="<?php echo esc_url( $signup ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Create a free account on bgready.com', 'bgready-background-remover' ); ?></a>
+							<?php echo esc_html__( 'then paste the API key under Advanced.', 'bgready-background-remover' ); ?>
+						</p>
+					<?php endif; ?>
+				</div>
+			</td>
+		</tr>
+		<?php
+	}
+
+	/**
+	 * Custom API key field (masked) — Advanced section.
 	 *
 	 * @param array<string, mixed> $value Field.
 	 */
@@ -365,7 +441,7 @@ class Bgremove_Settings_Page extends WC_Settings_Page {
 					/>
 					<?php echo esc_html__( 'Remove key', 'bgready-background-remover' ); ?>
 				</label>
-				<p class="description"><?php echo esc_html__( 'Stored with autoload disabled. Leave the field empty or unchanged to keep the current key. Check Remove key to clear it.', 'bgready-background-remover' ); ?></p>
+				<p class="description"><?php echo esc_html__( 'Stored with autoload disabled. Leave empty to keep the current key. Prefer Connect above when your site is publicly reachable.', 'bgready-background-remover' ); ?></p>
 			</td>
 		</tr>
 		<?php

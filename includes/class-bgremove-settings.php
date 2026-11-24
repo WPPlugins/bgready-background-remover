@@ -75,6 +75,7 @@ class Bgremove_Settings {
 		add_action( 'wp_ajax_bgremove_report_problem', array( __CLASS__, 'ajax_report_problem' ) );
 		add_action( 'wp_ajax_bgremove_list_stock', array( __CLASS__, 'ajax_list_stock' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_admin_assets' ) );
+		// Provision AJAX is registered in Bgremove_Provision::init().
 	}
 
 	/**
@@ -143,6 +144,7 @@ class Bgremove_Settings {
 				'showApplyNotice' => 'yes' === (string) get_option( self::OPTION_SHOW_APPLY_NOTICE, 'no' ),
 				'staleCount'      => (int) get_option( 'bgremove_stale_count_cache', 0 ),
 				'callbackHealthy' => self::is_callback_healthy(),
+				'hasApiKey'       => '' !== self::get_api_key(),
 				'watermarks'      => self::cached_watermarks_for_admin(),
 				'i18n'            => array(
 					'testing'         => __( 'Testing…', 'bgready-background-remover' ),
@@ -151,6 +153,9 @@ class Bgremove_Settings {
 					'testingCallback' => __( 'Sending test callback…', 'bgready-background-remover' ),
 					'callbackOk'      => __( 'Callback OK', 'bgready-background-remover' ),
 					'callbackFail'    => __( 'Callback failed:', 'bgready-background-remover' ),
+					'connecting'      => __( 'Connecting…', 'bgready-background-remover' ),
+					'connectFail'     => __( 'Connect failed:', 'bgready-background-remover' ),
+					'consentRequired' => __( 'Please confirm you agree to share site details with bgready.', 'bgready-background-remover' ),
 					'selectImage'     => __( 'Select background image', 'bgready-background-remover' ),
 					'useImage'        => __( 'Use this image', 'bgready-background-remover' ),
 					'selectWmImage'   => __( 'Select watermark image', 'bgready-background-remover' ),

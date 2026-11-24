@@ -3,7 +3,7 @@
  * Plugin Name:       bgready – AI Background Remover for WooCommerce
  * Plugin URI:        https://bgready.com/
  * Description:       Remove backgrounds from WooCommerce product images with bgready Studio AI.
- * Version:           1.6.5
+ * Version:           1.7.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Codepower OÜ
@@ -77,7 +77,7 @@ if ( bgremove_legacy_private_plugin_present() ) {
 	return;
 }
 
-define( 'BGREMOVE_VERSION', '1.6.5' );
+define( 'BGREMOVE_VERSION', '1.7.0' );
 define( 'BGREMOVE_PLUGIN_FILE', __FILE__ );
 define( 'BGREMOVE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BGREMOVE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -86,6 +86,7 @@ define( 'BGREMOVE_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 require_once BGREMOVE_PLUGIN_DIR . 'includes/class-bgremove-logger.php';
 require_once BGREMOVE_PLUGIN_DIR . 'includes/class-bgremove-api-client.php';
 require_once BGREMOVE_PLUGIN_DIR . 'includes/class-bgremove-settings.php';
+require_once BGREMOVE_PLUGIN_DIR . 'includes/class-bgremove-provision.php';
 require_once BGREMOVE_PLUGIN_DIR . 'includes/class-bgremove-render-options.php';
 require_once BGREMOVE_PLUGIN_DIR . 'includes/class-bgremove-attachments.php';
 require_once BGREMOVE_PLUGIN_DIR . 'includes/class-bgremove-rest.php';

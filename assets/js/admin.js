@@ -155,6 +155,85 @@
 			});
 	}
 
+	function syncConnectButton() {
+		var $btn = $('#bgremove-connect');
+		var $consent = $('#bgremove_connect_consent');
+		if (!$btn.length) {
+			return;
+		}
+		$btn.prop('disabled', !$consent.is(':checked'));
+	}
+
+	function connectAccount() {
+		var $btn = $('#bgremove-connect');
+		var $out = $('#bgremove-connect-result');
+		var $hint = $('#bgremove-connect-manual-hint');
+		if (!$btn.length || typeof bgremoveAdmin === 'undefined') {
+			return;
+		}
+		if (!$('#bgremove_connect_consent').is(':checked')) {
+			$out.removeClass('is-ok').addClass('is-error').text(
+				(bgremoveAdmin.i18n && bgremoveAdmin.i18n.consentRequired) || 'Consent required'
+			);
+			return;
+		}
+		$hint.prop('hidden', true);
+		$btn.prop('disabled', true);
+		$out.removeClass('is-ok is-error').text(
+			(bgremoveAdmin.i18n && bgremoveAdmin.i18n.connecting) || 'Connecting…'
+		);
+		$.post(bgremoveAdmin.ajaxUrl, {
+			action: 'bgremove_connect_account',
+			nonce: bgremoveAdmin.nonce,
+			consent: '1'
+		})
+			.done(function (resp) {
+				if (resp && resp.success) {
+					$out.addClass('is-ok').text(
+						(resp.data && resp.data.message) ? resp.data.message : (bgremoveAdmin.i18n.ok || 'OK')
+					);
+					if (resp.data && resp.data.masked_key) {
+						bgremoveAdmin.maskedApiKey = resp.data.masked_key;
+						$('#bgremove_api_key_field').val(resp.data.masked_key);
+					}
+					bgremoveAdmin.hasApiKey = true;
+					window.setTimeout(function () {
+						window.location.reload();
+					}, 600);
+				} else {
+					var msg = (resp && resp.data && resp.data.message)
+						? resp.data.message
+						: ((bgremoveAdmin.i18n && bgremoveAdmin.i18n.connectFail) || 'Connect failed');
+					$out.addClass('is-error').text(msg);
+					if (resp && resp.data && resp.data.manual_key_required) {
+						$hint.prop('hidden', false);
+						if (resp.data.signup_url) {
+							$hint.find('a').attr('href', resp.data.signup_url);
+						}
+					}
+					syncConnectButton();
+				}
+			})
+			.fail(function () {
+				$out.addClass('is-error').text(
+					(bgremoveAdmin.i18n && bgremoveAdmin.i18n.connectFail) || 'Connect failed'
+				);
+				syncConnectButton();
+			});
+	}
+
+	function disconnectAccount() {
+		if (typeof bgremoveAdmin === 'undefined') {
+			return;
+		}
+		$.post(bgremoveAdmin.ajaxUrl, {
+			action: 'bgremove_disconnect_account',
+			nonce: bgremoveAdmin.nonce
+		}).done(function () {
+			window.location.reload();
+		});
+	}
+
 	function testCallback() {
 		var $btn = $('#bgremove-test-callback');
 		var $out = $('#bgremove-callback-result');
@@ -928,6 +1007,10 @@
 	$(function () {
 		$(document).on('click', '#bgremove-test-connection', testConnection);
 		$(document).on('click', '#bgremove-test-callback', testCallback);
+		$(document).on('click', '#bgremove-connect', connectAccount);
+		$(document).on('click', '#bgremove-disconnect', disconnectAccount);
+		$(document).on('change', '#bgremove_connect_consent', syncConnectButton);
+		syncConnectButton();
 		$(document).on('click', '#bgremove-report-problem', reportProblem);
 		$(document).on('click', '.bgremove-remove-btn', removeSingle);
 		$(document).on('click', '.bgremove-use-btn', useAsProductImage);

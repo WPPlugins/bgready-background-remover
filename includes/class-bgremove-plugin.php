@@ -38,6 +38,7 @@ class Bgremove_Plugin {
 	 */
 	public function init(): void {
 		Bgremove_Settings::init();
+		Bgremove_Provision::init();
 		Bgremove_Rest::init();
 		Bgremove_Job_Processor::init();
 		Bgremove_Bulk_Reprocess::init();

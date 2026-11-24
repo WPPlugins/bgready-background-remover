@@ -4,7 +4,7 @@ Tags: woocommerce, background removal, product images, cutout, ecommerce
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.6.5
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.0
@@ -16,16 +16,15 @@ AI background removal for WooCommerce product photos — cutouts, white/custom b
 
 **bgready – AI Background Remover for WooCommerce** is an AI cutout tool for product photography — it removes backgrounds from WooCommerce product images so you can publish clean cutouts, white or branded backdrops, and marketplace-ready canvases. It is **not** an image compression or “optimization” plugin: it does not resize/compress your media library to save disk space; it creates new cutout renders via [bgready Studio AI](https://bgready.com/).
 
+* **One-click Connect** — create a free bgready site account (25 credits) without pasting an API key (public sites only)
 * Bulk and automatic background removal when you save a product (featured / gallery images)
 * White, transparent, or custom backgrounds plus marketplace-ready canvas (padding and output size)
 * Soft shadows and optional watermarks on the rendered result
 * Per-product overrides in the product meta box (Process / Reprocess / Restore); originals are always kept
 * Signed job webhooks deliver results without waiting for WP-Cron (polling is only a fallback)
-* WooCommerce → Settings → bgready: API key, defaults, live sample preview, catalogue reprocess
+* WooCommerce → Settings → bgready: Connect, defaults, live sample preview, catalogue reprocess
 * Bulk action on Products and Media Library; new attachments named `<original>-nobg.png|jpg|webp`
 * Respects API rate limits (429 Retry-After) and pauses on insufficient credits (402)
-
-Requires a free or paid bgready account at [bgready.com](https://bgready.com/).
 
 Operated by [Codepower OÜ](https://codepower.io/) (Estonia). Reviewer / ownership contact: info@codepower.io.
 
@@ -33,21 +32,23 @@ Operated by [Codepower OÜ](https://codepower.io/) (Estonia). Reviewer / ownersh
 
 This plugin connects to the **bgready** service to remove backgrounds and render product images.
 
-* **What is sent:** product image files you choose to process, render options (background, canvas, watermark, output size/format), and (when you use Test connection / Report a problem) shop URL, WordPress/WooCommerce/plugin versions, and optional feedback text. A signed webhook URL for this site is registered so results can be delivered.
-* **When:** only after you save an API key and start a process / test / report action. No background telemetry or tracking.
+* **What is sent:** product image files you choose to process, render options (background, canvas, watermark, output size/format), and (when you use Connect / Test connection / Report a problem) site URL, WordPress admin email (contact only), WordPress/WooCommerce/plugin versions, locale, and optional feedback text. A signed webhook URL for this site is registered so results can be delivered. Connect also uses a short-lived public verify URL on your site so bgready can confirm site ownership before creating an account.
+* **When:** only after you click **Connect bgready** (with explicit consent), save an API key, or start a process / test / report action. No auto-connect on activation. No background telemetry or tracking.
 * **Service:** https://api.bgready.com/ (and the API base URL you configure)
 * **Terms of Service:** https://bgready.com/terms/
 * **Privacy Policy:** https://bgready.com/privacy/
+
+Uninstall deletes plugin options and requests anonymisation of the site-scoped bgready account when a key is present.
 
 == Installation ==
 
 1. Install from Plugins → Add New, or upload the `bgready-background-remover` folder to `/wp-content/plugins/`.
 2. Activate the plugin (WooCommerce 8+ must already be active).
-3. Open WooCommerce → Settings → bgready, paste your API key, and click **Test connection** (registers the signed callback).
+3. Open WooCommerce → Settings → bgready, review the consent text, and click **Connect bgready (free, 25 credits)**. Localhost / private sites: create an account on bgready.com and paste the API key under Advanced.
 4. Optionally enable automatic processing and tune customisation defaults.
 5. Open a product and use the **Background removal (bgready)** meta box, or select products / media items and choose **Remove background (bgready)**.
 
-**Upgrading from the private 1.5.x zip (`bgremove-for-woocommerce`):** activate this plugin, then deactivate and delete the old one. Your API key and settings are kept (same `bgremove_*` options). The REST callback path stays `/wp-json/bgremove/v1/callback`.
+**Upgrading from the private 1.5.x zip (`bgremove-for-woocommerce`):** activate this plugin, then deactivate and delete the old one. Your API key and settings are kept (same `bgremove_*` options). The REST callback path stays `/wp-json/bgremove/v1/callback`. Ownership verify uses `bgready/v1/verify/<token>`.
 
 == Frequently Asked Questions ==
 
@@ -57,7 +58,7 @@ No. Keep original is always on. Results are new Media Library attachments. Resto
 
 = Does preview cost credits? =
 
-Preview downloads are free (≤ ~500×500 px for square). Full-resolution output uses 1 credit per image.
+Preview downloads are free (≤ ~500×500 px for square). Full-resolution output uses 1 credit per image. Connect accounts get 25 free credits.
 
 = What happens when I run out of credits? =
 
@@ -69,7 +70,11 @@ Existing products keep their old results until you reprocess. After saving setti
 
 = Does this plugin track my shop? =
 
-No. It only talks to bgready when you configure an API key and process images (or use Test connection / Report a problem). See External services above.
+No. It only talks to bgready after you Connect (with consent), configure an API key, or process images (or use Test connection / Report a problem). See External services above.
+
+= What if Connect fails on localhost / staging? =
+
+Automatic Connect needs a publicly reachable site. Use Advanced → API key, or create a free account on bgready.com.
 
 = Who operates this plugin? =
 
@@ -81,7 +86,7 @@ Activate this plugin from WordPress.org (or this zip). Settings migrate automati
 
 == Screenshots ==
 
-1. WooCommerce → Settings → bgready — API key, connection test, and Studio AI defaults
+1. WooCommerce → Settings → bgready — Connect / Advanced API key, and Studio AI defaults
 2. Customisation defaults — background, canvas, shadow, format, and live sample preview
 3. Watermark options for free branding overlays
 4. Product meta box — process, reprocess, restore, before/after
@@ -89,6 +94,11 @@ Activate this plugin from WordPress.org (or this zip). Settings migrate automati
 6. Dismissible credit / queue notice when balance is low
 
 == Changelog ==
+
+= 1.7.0 =
+* Add: one-click Connect bgready (free 25 credits) with explicit consent — no manual API key for public sites.
+* Add: ownership-proof verify route; GDPR redact on uninstall.
+* Change: manual API key moved under Advanced; External services disclosure updated.
 
 = 1.6.5 =
 * Fix: reliable webhook result delivery.
@@ -151,6 +161,9 @@ Activate this plugin from WordPress.org (or this zip). Settings migrate automati
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+One-click Connect (25 free credits). Manual API key remains under Advanced.
 
 = 1.6.5 =
 Reliable webhook result delivery (durable job map; no lost results after transient eviction).

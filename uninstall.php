@@ -12,12 +12,51 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 /**
+ * Best-effort GDPR redact of the site-scoped bgready account, then delete options.
+ */
+function bgremove_uninstall_redact_remote(): void {
+	$bgremove_api_key = (string) get_option( 'bgremove_api_key', '' );
+	$bgremove_base    = (string) get_option( 'bgremove_api_base_url', 'https://api.bgready.com/api/v1' );
+	if ( '' === $bgremove_api_key ) {
+		return;
+	}
+	if ( '' === $bgremove_base ) {
+		$bgremove_base = 'https://api.bgready.com/api/v1';
+	}
+	$bgremove_url = untrailingslashit( $bgremove_base ) . '/wp/provision/redact';
+	wp_remote_request(
+		$bgremove_url,
+		array(
+			'method'  => 'POST',
+			'timeout' => 15,
+			'headers' => array(
+				'Authorization'     => 'Bearer ' . $bgremove_api_key,
+				'Content-Type'      => 'application/json',
+				'Accept'            => 'application/json',
+				'User-Agent'        => 'bgremove-for-woocommerce/uninstall',
+				'X-Bgremove-Client' => 'wordpress/uninstall',
+			),
+			'body'    => wp_json_encode(
+				array(
+					'site_url' => untrailingslashit( site_url() ),
+				)
+			),
+		)
+	);
+}
+
+/**
  * Delete plugin options (prefixed locals for Plugin Check).
  */
 function bgremove_uninstall_delete_options(): void {
+	bgremove_uninstall_redact_remote();
+
 	$bgremove_options = array(
 		'bgremove_api_key',
 		'bgremove_api_base_url',
+		'bgremove_provision_challenge',
+		'bgremove_provision_challenge_expires',
+		'bgremove_connected_via',
 		'bgremove_mode',
 		'bgremove_output',
 		'bgremove_background',
