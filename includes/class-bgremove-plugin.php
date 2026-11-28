@@ -37,6 +37,10 @@ class Bgremove_Plugin {
 	 * Wire features.
 	 */
 	public function init(): void {
+		// Registers the bundled /languages path so shipped .mo files (de_DE) load; translate.wordpress.org language packs still take precedence.
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
+		load_plugin_textdomain( 'bgready-background-remover', false, dirname( BGREMOVE_PLUGIN_BASENAME ) . '/languages' );
+
 		Bgremove_Settings::init();
 		Bgremove_Provision::init();
 		Bgremove_Rest::init();

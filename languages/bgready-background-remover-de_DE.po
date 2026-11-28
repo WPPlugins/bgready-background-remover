@@ -1,0 +1,745 @@
+# German (Germany) translation for bgready – AI Background Remover for WooCommerce.
+# Copyright (C) 2026 Codepower OÜ
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: bgready – AI Background Remover for WooCommerce 1.7.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bgready-background-remover/\n"
+"POT-Creation-Date: 2026-11-28 13:46+0200\n"
+"PO-Revision-Date: 2026-11-28 13:46+0200\n"
+"Last-Translator: Codepower OÜ\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: bgready-background-remover\n"
+
+msgid "bgready – AI Background Remover for WooCommerce cannot load while the older “bgremove for WooCommerce” plugin is active. Please deactivate “bgremove for WooCommerce”, then activate this plugin."
+msgstr "bgready – AI Background Remover for WooCommerce kann nicht geladen werden, solange das ältere Plugin „bgremove for WooCommerce“ aktiv ist. Bitte deaktivieren Sie „bgremove for WooCommerce“ und aktivieren Sie anschließend dieses Plugin."
+
+msgid "Open Plugins"
+msgstr "Plugins öffnen"
+
+msgid "bgready – AI Background Remover for WooCommerce requires WooCommerce 8 or newer."
+msgstr "bgready – AI Background Remover for WooCommerce benötigt WooCommerce 8 oder neuer."
+
+msgid "Your bgready settings were kept. You can safely deactivate and delete the old “bgremove for WooCommerce” plugin if it is still installed."
+msgstr "Ihre bgready-Einstellungen wurden übernommen. Sie können das alte Plugin „bgremove for WooCommerce“ bedenkenlos deaktivieren und löschen, falls es noch installiert ist."
+
+msgid "Dismiss"
+msgstr "Ausblenden"
+
+msgid "Forbidden"
+msgstr "Zugriff verweigert"
+
+msgid "Your shop still uses a legacy API base URL. Existing installs keep working; switch to the production API (api.bgready.com) when ready."
+msgstr "Ihr Shop verwendet noch eine veraltete API-Basis-URL. Bestehende Installationen funktionieren weiterhin; wechseln Sie bei Gelegenheit zur Produktiv-API (api.bgready.com)."
+
+msgid "Switch to api.bgready.com"
+msgstr "Zu api.bgready.com wechseln"
+
+msgid "bgready queue paused: not enough credits."
+msgstr "bgready-Warteschlange pausiert: Nicht genügend Credits."
+
+msgid "Buy credits / view pricing"
+msgstr "Credits kaufen / Preise ansehen"
+
+msgid "Resume queue"
+msgstr "Warteschlange fortsetzen"
+
+msgid "Original attachment not found."
+msgstr "Originaldatei nicht gefunden."
+
+msgid "Could not create a temporary file."
+msgstr "Es konnte keine temporäre Datei erstellt werden."
+
+msgid "Attachment file not found on disk."
+msgstr "Die Mediendatei wurde auf dem Server nicht gefunden."
+
+msgid "Attachment file is empty."
+msgstr "Die Mediendatei ist leer."
+
+msgid "Queued"
+msgstr "In Warteschlange"
+
+msgid "Processing"
+msgstr "Wird verarbeitet"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "Error"
+msgstr "Fehler"
+
+msgid "Skipped (already processed)"
+msgstr "Übersprungen (bereits verarbeitet)"
+
+msgid "Not processed"
+msgstr "Nicht verarbeitet"
+
+msgid "Remove background (bgready)"
+msgstr "Hintergrund entfernen (bgready)"
+
+msgid "%d image queued for background removal."
+msgid_plural "%d images queued for background removal."
+msgstr[0] "%d Bild für die Hintergrundentfernung eingeplant."
+msgstr[1] "%d Bilder für die Hintergrundentfernung eingeplant."
+
+msgid "%d media item queued for background removal."
+msgid_plural "%d media items queued for background removal."
+msgstr[0] "%d Mediendatei für die Hintergrundentfernung eingeplant."
+msgstr[1] "%d Mediendateien für die Hintergrundentfernung eingeplant."
+
+msgid "No images need reprocessing."
+msgstr "Es müssen keine Bilder erneut verarbeitet werden."
+
+msgid "Could not queue for reprocess."
+msgstr "Neuverarbeitung konnte nicht eingeplant werden."
+
+msgid "Finished: %1$d / %2$d done (%3$d failed)."
+msgstr "Abgeschlossen: %1$d von %2$d fertig (%3$d fehlgeschlagen)."
+
+msgid "Finished: %1$d / %2$d done."
+msgstr "Abgeschlossen: %1$d von %2$d fertig."
+
+msgid "%1$d / %2$d done"
+msgstr "%1$d von %2$d fertig"
+
+msgid "Invalid or revoked API key"
+msgstr "Ungültiger oder widerrufener API-Schlüssel"
+
+msgid "Background image is missing."
+msgstr "Das Hintergrundbild fehlt."
+
+msgid "Watermark skipped: watermark image missing"
+msgstr "Wasserzeichen übersprungen: Wasserzeichen-Bild fehlt"
+
+msgid "Watermark skipped: no default preset on your bgready account"
+msgstr "Wasserzeichen übersprungen: Ihr bgready-Konto hat keine Standardvorlage"
+
+msgid "Watermark skipped: invalid watermark settings"
+msgstr "Wasserzeichen übersprungen: ungültige Wasserzeichen-Einstellungen"
+
+msgid "Not enough credits"
+msgstr "Nicht genügend Credits"
+
+msgid "Rate limited, retry in %d s"
+msgstr "Anfragelimit erreicht, neuer Versuch in %d s"
+
+msgid "Background removal (bgready)"
+msgstr "Hintergrundentfernung (bgready)"
+
+msgid "Product not found."
+msgstr "Produkt nicht gefunden."
+
+msgid "Use global settings"
+msgstr "Globale Einstellungen verwenden"
+
+msgid "Override settings for this product"
+msgstr "Einstellungen für dieses Produkt überschreiben"
+
+msgid "No product images yet."
+msgstr "Noch keine Produktbilder vorhanden."
+
+msgid "Process now"
+msgstr "Jetzt verarbeiten"
+
+msgid "Reprocess with these settings"
+msgstr "Mit diesen Einstellungen erneut verarbeiten"
+
+msgid "Background"
+msgstr "Hintergrund"
+
+msgid "Transparent"
+msgstr "Transparent"
+
+msgid "White"
+msgstr "Weiß"
+
+msgid "Colour"
+msgstr "Farbe"
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "Choose background image"
+msgstr "Hintergrundbild auswählen"
+
+msgid "Clear"
+msgstr "Entfernen"
+
+msgid "Canvas"
+msgstr "Bildformat"
+
+msgid "Fit to subject"
+msgstr "An Motiv anpassen"
+
+msgid "Margin %"
+msgstr "Rand %"
+
+msgid "Shadow"
+msgstr "Schatten"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Soft"
+msgstr "Weich"
+
+msgid "Strength"
+msgstr "Stärke"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Quality"
+msgstr "Qualität"
+
+msgid "Resolution"
+msgstr "Auflösung"
+
+msgid "Preview (free)"
+msgstr "Vorschau (kostenlos)"
+
+msgid "Full (uses credits)"
+msgstr "Volle Auflösung (verbraucht Credits)"
+
+msgid "Long side px"
+msgstr "Lange Seite in px"
+
+msgid "Preview: free, up to ~500×500 px; Full: original resolution, 1 credit per image"
+msgstr "Vorschau: kostenlos, bis ca. 500×500 px; Volle Auflösung: Originalauflösung, 1 Credit pro Bild"
+
+msgid "Watermark"
+msgstr "Wasserzeichen"
+
+msgid "Inherit"
+msgstr "Übernehmen"
+
+msgid "None"
+msgstr "Keines"
+
+msgid "Preset"
+msgstr "Vorlage"
+
+msgid "Custom"
+msgstr "Individuell"
+
+msgid "Account default"
+msgstr "Kontostandard"
+
+msgid "No default watermark on your linked bgready account. Set one at bgready.com, choose a named preset, or use None / Custom. Jobs still complete without a watermark."
+msgstr "Ihr verknüpftes bgready-Konto hat kein Standard-Wasserzeichen. Legen Sie auf bgready.com eines fest, wählen Sie eine benannte Vorlage oder verwenden Sie „Keines“ bzw. „Individuell“. Aufträge werden auch ohne Wasserzeichen abgeschlossen."
+
+msgid "Override placement"
+msgstr "Platzierung überschreiben"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Font"
+msgstr "Schriftart"
+
+msgid "Plus Jakarta Sans"
+msgstr "Plus Jakarta Sans"
+
+msgid "Plus Jakarta Sans Bold"
+msgstr "Plus Jakarta Sans Bold"
+
+msgid "Libre Baskerville"
+msgstr "Libre Baskerville"
+
+msgid "Choose watermark image"
+msgstr "Wasserzeichen-Bild auswählen"
+
+msgid "Featured"
+msgstr "Hauptbild"
+
+msgid "Gallery"
+msgstr "Galerie"
+
+msgid "Variations"
+msgstr "Varianten"
+
+msgid "Top left"
+msgstr "Oben links"
+
+msgid "Top centre"
+msgstr "Oben mittig"
+
+msgid "Top right"
+msgstr "Oben rechts"
+
+msgid "Middle left"
+msgstr "Mitte links"
+
+msgid "Centre"
+msgstr "Mitte"
+
+msgid "Middle right"
+msgstr "Mitte rechts"
+
+msgid "Bottom left"
+msgstr "Unten links"
+
+msgid "Bottom centre"
+msgstr "Unten mittig"
+
+msgid "Bottom right"
+msgstr "Unten rechts"
+
+msgid "Opacity"
+msgstr "Deckkraft"
+
+msgid "Size %"
+msgstr "Größe %"
+
+msgid "Rotation °"
+msgstr "Drehung °"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Watermark position"
+msgstr "Position des Wasserzeichens"
+
+msgid "Tile"
+msgstr "Kacheln"
+
+msgid "Spacing %"
+msgstr "Abstand %"
+
+msgid "Tile angle °"
+msgstr "Kachelwinkel °"
+
+msgid "Featured image"
+msgstr "Hauptbild"
+
+msgid "Gallery #%d"
+msgstr "Galerie #%d"
+
+msgid "Variation: %s"
+msgstr "Variante: %s"
+
+msgid "Before"
+msgstr "Vorher"
+
+msgid "After"
+msgstr "Nachher"
+
+msgid "Restore original"
+msgstr "Original wiederherstellen"
+
+msgid "Invalid image."
+msgstr "Ungültiges Bild."
+
+msgid "Cannot process a bgready result image."
+msgstr "Ein bgready-Ergebnisbild kann nicht erneut verarbeitet werden."
+
+msgid "Could not queue image."
+msgstr "Das Bild konnte nicht eingeplant werden."
+
+msgid "Queued for background removal."
+msgstr "Für die Hintergrundentfernung eingeplant."
+
+msgid "Queued %d image(s)."
+msgstr "%d Bild(er) eingeplant."
+
+msgid "Re-queued %d image(s)."
+msgstr "%d Bild(er) erneut eingeplant."
+
+msgid "Could not restore original."
+msgstr "Das Original konnte nicht wiederhergestellt werden."
+
+msgid "Original image restored."
+msgstr "Originalbild wiederhergestellt."
+
+msgid "Could not update product image."
+msgstr "Das Produktbild konnte nicht aktualisiert werden."
+
+msgid "Product image updated."
+msgstr "Produktbild aktualisiert."
+
+msgid "Unknown or expired challenge."
+msgstr "Unbekannte oder abgelaufene Verifizierungsanfrage."
+
+msgid "Challenge expired."
+msgstr "Die Verifizierungsanfrage ist abgelaufen."
+
+msgid "Please confirm you agree to share site details with bgready."
+msgstr "Bitte bestätigen Sie, dass Sie der Übermittlung der Website-Daten an bgready zustimmen."
+
+msgid "bgready did not return a challenge token."
+msgstr "bgready hat kein Verifizierungs-Token zurückgegeben."
+
+msgid "bgready did not return an API key."
+msgstr "bgready hat keinen API-Schlüssel zurückgegeben."
+
+msgid "Connected to bgready. Balance: %d credits."
+msgstr "Mit bgready verbunden. Guthaben: %d Credits."
+
+msgid "Disconnected. You can connect again or paste an API key under Advanced."
+msgstr "Verbindung getrennt. Sie können sich erneut verbinden oder unter „Erweitert“ einen API-Schlüssel einfügen."
+
+msgid "Could not connect to bgready."
+msgstr "Verbindung zu bgready fehlgeschlagen."
+
+msgid "Use a manual API key, or create a free account on bgready.com."
+msgstr "Verwenden Sie einen manuellen API-Schlüssel oder erstellen Sie ein kostenloses Konto auf bgready.com."
+
+msgid "bgready"
+msgstr "bgready"
+
+msgid "Connect bgready"
+msgstr "bgready verbinden"
+
+msgid "Connect your shop to bgready Studio AI (api.bgready.com). One-click Connect creates a free site account (25 credits) after you consent. Processing images sends product photos and render options to bgready. <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Terms</a> · <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Privacy</a>"
+msgstr "Verbinden Sie Ihren Shop mit bgready Studio AI (api.bgready.com). Mit „Verbinden“ wird nach Ihrer Zustimmung mit einem Klick ein kostenloses Konto für diese Website (25 Credits) angelegt. Bei der Bildverarbeitung werden Produktfotos und Render-Optionen an bgready übermittelt. <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Nutzungsbedingungen</a> · <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Datenschutz</a>"
+
+msgid "Advanced"
+msgstr "Erweitert"
+
+msgid "Manual API key and custom API base URL. Use this when automatic Connect is unavailable (localhost, staging behind auth, or intranet)."
+msgstr "Manueller API-Schlüssel und eigene API-Basis-URL. Nutzen Sie diese Option, wenn die automatische Verbindung nicht möglich ist (localhost, passwortgeschützte Staging-Umgebung oder Intranet)."
+
+msgid "API key"
+msgstr "API-Schlüssel"
+
+msgid "API base URL"
+msgstr "API-Basis-URL"
+
+msgid "Default: https://api.bgready.com/api/v1"
+msgstr "Standard: https://api.bgready.com/api/v1"
+
+msgid "Automatic processing"
+msgstr "Automatische Verarbeitung"
+
+msgid "Process automatically"
+msgstr "Automatisch verarbeiten"
+
+msgid "Queue images when a product (or variation) is created or its images change. Only images not yet processed with the current settings are queued."
+msgstr "Bilder einplanen, wenn ein Produkt (oder eine Variante) angelegt wird oder sich dessen Bilder ändern. Es werden nur Bilder eingeplant, die noch nicht mit den aktuellen Einstellungen verarbeitet wurden."
+
+msgid "Featured + gallery"
+msgstr "Hauptbild + Galerie"
+
+msgid "Featured + gallery + variations"
+msgstr "Hauptbild + Galerie + Varianten"
+
+msgid "Replace automatically"
+msgstr "Automatisch ersetzen"
+
+msgid "After processing, switch the product slot (featured / gallery position / variation) to the new cutout. Originals stay in the Media Library. Ignored while Output is Preview (preview is attached as an extra image only — switch to Full to replace catalogue photos)."
+msgstr "Nach der Verarbeitung wird das Bild am jeweiligen Produktplatz (Hauptbild / Galerieposition / Variante) durch den neuen Freisteller ersetzt. Die Originale bleiben in der Mediathek erhalten. Wird ignoriert, solange die Ausgabe auf „Vorschau“ steht (die Vorschau wird nur als zusätzliches Bild angehängt – wechseln Sie zu „Volle Auflösung“, um Katalogfotos zu ersetzen)."
+
+msgid "Keep original"
+msgstr "Original behalten"
+
+msgid "Customisation defaults"
+msgstr "Standardeinstellungen für die Gestaltung"
+
+msgid "Applied to every job unless a product overrides them. Rendering happens on the bgready API — this plugin only sends options."
+msgstr "Gilt für jeden Auftrag, sofern ein Produkt sie nicht überschreibt. Das Rendering erfolgt über die bgready-API – dieses Plugin übermittelt nur die Optionen."
+
+msgid "bgready preset"
+msgstr "bgready-Vorlage"
+
+msgid "Optional named preset from your bgready account (editor → &lt;/&gt; API → Save as preset). When set, individual background/canvas options below are ignored unless you clear the preset."
+msgstr "Optionale benannte Vorlage aus Ihrem bgready-Konto (Editor → &lt;/&gt; API → Als Vorlage speichern). Ist eine Vorlage gesetzt, werden die einzelnen Hintergrund- und Bildformat-Optionen unten ignoriert, bis Sie die Vorlage entfernen."
+
+msgid "Stock background"
+msgstr "Stock-Hintergrund"
+
+msgid "Background colour"
+msgstr "Hintergrundfarbe"
+
+msgid "Background image"
+msgstr "Hintergrundbild"
+
+msgid "AI scene"
+msgstr "KI-Szene"
+
+msgid "Optional. When a prompt is set, the processor can call /generate after removal. Seed locks a reproducible scene (0…4294967295)."
+msgstr "Optional. Ist ein Prompt gesetzt, kann die Verarbeitung nach der Freistellung /generate aufrufen. Der Seed legt eine reproduzierbare Szene fest (0…4294967295)."
+
+msgid "AI prompt"
+msgstr "KI-Prompt"
+
+msgid "Leave empty to skip AI generation (render only)."
+msgstr "Leer lassen, um die KI-Generierung zu überspringen (nur Rendering)."
+
+msgid "Seed"
+msgstr "Seed"
+
+msgid "Optional. Sent with /generate when set."
+msgstr "Optional. Wird, falls gesetzt, mit /generate gesendet."
+
+msgid "Original"
+msgstr "Original"
+
+msgid "Square"
+msgstr "Quadrat"
+
+msgid "4:5"
+msgstr "4:5"
+
+msgid "3:4"
+msgstr "3:4"
+
+msgid "16:9"
+msgstr "16:9"
+
+msgid "Crop/pad so the subject fills the canvas with the margin below."
+msgstr "Zuschneiden bzw. auffüllen, sodass das Motiv das Bild mit dem unten eingestellten Rand ausfüllt."
+
+msgid "Padding around the subject when fit is on (0–30)."
+msgstr "Abstand rund um das Motiv, wenn „An Motiv anpassen“ aktiv ist (0–30)."
+
+msgid "Output size (long side px)"
+msgstr "Ausgabegröße (lange Seite in px)"
+
+msgid "Applies to Full downloads and the live sample. Default 1024. 0 = natural. Preview downloads stay free at ≤ ~500×500 px (square)."
+msgstr "Gilt für Downloads in voller Auflösung und die Live-Vorschau. Standard: 1024. 0 = Originalgröße. Vorschau-Downloads bleiben kostenlos bei ≤ ca. 500×500 px (quadratisch)."
+
+msgid "Shadow strength"
+msgstr "Schattenstärke"
+
+msgid "JPG/WebP quality (1–100)."
+msgstr "JPG-/WebP-Qualität (1–100)."
+
+msgid "Preview is free (≤ ~500×500 px for square) but will not auto-replace product images. Full uses 1 credit per image, respects Output size, and can auto-replace."
+msgstr "Die Vorschau ist kostenlos (≤ ca. 500×500 px bei quadratischem Format), ersetzt Produktbilder aber nicht automatisch. „Volle Auflösung“ kostet 1 Credit pro Bild, berücksichtigt die Ausgabegröße und kann Bilder automatisch ersetzen."
+
+msgid "Preview (free, ≤500×500)"
+msgstr "Vorschau (kostenlos, ≤500×500)"
+
+msgid "Full (1 credit)"
+msgstr "Volle Auflösung (1 Credit)"
+
+msgid "Sample preview"
+msgstr "Beispielvorschau"
+
+msgid "Optional free watermark on rendered images. Applied after background removal; does not cost credits."
+msgstr "Optionales, kostenloses Wasserzeichen auf den gerenderten Bildern. Wird nach der Hintergrundentfernung angewendet und kostet keine Credits."
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Connected to bgready. Use Test connection below to refresh your balance."
+msgstr "Mit bgready verbunden. Über „Verbindung testen“ unten aktualisieren Sie Ihr Guthaben."
+
+msgid "Disconnect"
+msgstr "Trennen"
+
+msgid "Connect creates a free bgready account for this site (25 credits). No API key to paste. Nothing is sent until you click the button below."
+msgstr "„Verbinden“ legt für diese Website ein kostenloses bgready-Konto an (25 Credits). Sie müssen keinen API-Schlüssel einfügen. Es werden erst Daten übermittelt, wenn Sie auf die Schaltfläche unten klicken."
+
+msgid "What will be sent to bgready"
+msgstr "Diese Daten werden an bgready übermittelt"
+
+msgid "Site URL: %s"
+msgstr "Website-URL: %s"
+
+msgid "Admin email (contact only): %s"
+msgstr "Admin-E-Mail (nur als Kontaktadresse): %s"
+
+msgid "(none)"
+msgstr "(keine)"
+
+msgid "WordPress, WooCommerce, and plugin versions, plus site locale"
+msgstr "WordPress-, WooCommerce- und Plugin-Version sowie die Website-Sprache"
+
+msgid "I agree to share these details and create a free bgready account for this site."
+msgstr "Ich stimme zu, diese Daten zu übermitteln und ein kostenloses bgready-Konto für diese Website anzulegen."
+
+msgid "Connect bgready (free, 25 credits)"
+msgstr "bgready verbinden (kostenlos, 25 Credits)"
+
+msgid "This site could not be verified automatically (localhost, staging behind auth, or private network)."
+msgstr "Diese Website konnte nicht automatisch verifiziert werden (localhost, passwortgeschützte Staging-Umgebung oder privates Netzwerk)."
+
+msgid "Create a free account on bgready.com"
+msgstr "Kostenloses Konto auf bgready.com erstellen"
+
+msgid "then paste the API key under Advanced."
+msgstr "und den API-Schlüssel anschließend unter „Erweitert“ einfügen."
+
+msgid "Paste your API key"
+msgstr "API-Schlüssel einfügen"
+
+msgid "Remove key"
+msgstr "Schlüssel entfernen"
+
+msgid "Stored with autoload disabled. Leave empty to keep the current key. Prefer Connect above when your site is publicly reachable."
+msgstr "Wird ohne Autoload gespeichert. Leer lassen, um den aktuellen Schlüssel beizubehalten. Nutzen Sie nach Möglichkeit die Verbindung oben, wenn Ihre Website öffentlich erreichbar ist."
+
+msgid "Choose from Media Library"
+msgstr "Aus der Mediathek wählen"
+
+msgid "None selected"
+msgstr "Nichts ausgewählt"
+
+msgid "Choose stock…"
+msgstr "Stock-Bild wählen …"
+
+msgid "Stock backgrounds"
+msgstr "Stock-Hintergründe"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "All categories"
+msgstr "Alle Kategorien"
+
+msgid "Search…"
+msgstr "Suchen …"
+
+msgid "Updates immediately for colour, image, canvas, margin, shadow, watermark and output size. The real result is rendered by the bgready API."
+msgstr "Wird bei Änderungen an Farbe, Bild, Bildformat, Rand, Schatten, Wasserzeichen und Ausgabegröße sofort aktualisiert. Das tatsächliche Ergebnis wird von der bgready-API gerendert."
+
+msgid "Use a bgready preset"
+msgstr "bgready-Vorlage verwenden"
+
+msgid "Custom for this shop"
+msgstr "Individuell für diesen Shop"
+
+msgid "No default watermark on your linked bgready account. Set one at bgready.com (Watermarks → mark a preset as default), choose a named preset above, or switch Mode to None / Custom. Jobs will still complete without a watermark until a default exists."
+msgstr "Ihr verknüpftes bgready-Konto hat kein Standard-Wasserzeichen. Legen Sie auf bgready.com eines fest (Wasserzeichen → Vorlage als Standard markieren), wählen Sie oben eine benannte Vorlage oder stellen Sie den Modus auf „Keines“ bzw. „Individuell“. Aufträge werden auch ohne Wasserzeichen abgeschlossen, bis ein Standard vorhanden ist."
+
+msgid "Apply watermark to"
+msgstr "Wasserzeichen anwenden auf"
+
+msgid "Gallery images"
+msgstr "Galeriebilder"
+
+msgid "Variation images"
+msgstr "Variantenbilder"
+
+msgid "Apply to catalogue"
+msgstr "Auf Katalog anwenden"
+
+msgid "Settings changed."
+msgstr "Einstellungen geändert."
+
+msgid "Reprocess %d already-processed images with the new look?"
+msgstr "%d bereits verarbeitete Bilder mit der neuen Gestaltung erneut verarbeiten?"
+
+msgid "Reprocess catalogue"
+msgstr "Katalog erneut verarbeiten"
+
+msgid "Always on — originals are never deleted. Results are saved as new Media Library attachments."
+msgstr "Immer aktiv – Originale werden nie gelöscht. Ergebnisse werden als neue Dateien in der Mediathek gespeichert."
+
+msgid "Test connection"
+msgstr "Verbindung testen"
+
+msgid "Report a problem"
+msgstr "Problem melden"
+
+msgid "Send a bug report to the bgready team. Includes your plugin version."
+msgstr "Senden Sie dem bgready-Team einen Fehlerbericht. Die Plugin-Version wird mitgesendet."
+
+msgid "What went wrong?"
+msgstr "Was ist schiefgelaufen?"
+
+msgid "Send report"
+msgstr "Bericht senden"
+
+msgid "Test callback"
+msgstr "Callback testen"
+
+msgid "Last test failed: %s"
+msgstr "Letzter Test fehlgeschlagen: %s"
+
+msgid "Asks bgready to POST a signed ping to this shop. Use this after changing permalinks or when results arrive slowly."
+msgstr "Fordert bgready auf, einen signierten Ping per POST an diesen Shop zu senden. Nutzen Sie dies nach einer Änderung der Permalinks oder wenn Ergebnisse nur langsam eintreffen."
+
+msgid "— None (use fields below) —"
+msgstr "– Keine (Felder unten verwenden) –"
+
+msgid "Testing…"
+msgstr "Wird getestet …"
+
+msgid "Connected. Balance:"
+msgstr "Verbunden. Guthaben:"
+
+msgid "Connection failed:"
+msgstr "Verbindung fehlgeschlagen:"
+
+msgid "Sending test callback…"
+msgstr "Test-Callback wird gesendet …"
+
+msgid "Callback OK"
+msgstr "Callback erfolgreich"
+
+msgid "Callback failed:"
+msgstr "Callback fehlgeschlagen:"
+
+msgid "Connecting…"
+msgstr "Verbindung wird hergestellt …"
+
+msgid "Connect failed:"
+msgstr "Verbindung fehlgeschlagen:"
+
+msgid "Select background image"
+msgstr "Hintergrundbild auswählen"
+
+msgid "Use this image"
+msgstr "Dieses Bild verwenden"
+
+msgid "Select watermark image"
+msgstr "Wasserzeichen-Bild auswählen"
+
+msgid "Preview downloads are free (≤ ~500×500 px for square). Full uses 1 credit per image. Output size applies to Full and the live sample."
+msgstr "Vorschau-Downloads sind kostenlos (≤ ca. 500×500 px bei quadratischem Format). „Volle Auflösung“ kostet 1 Credit pro Bild. Die Ausgabegröße gilt für die volle Auflösung und die Live-Vorschau."
+
+msgid "Reprocess already-processed images with the new look?"
+msgstr "Bereits verarbeitete Bilder mit der neuen Gestaltung erneut verarbeiten?"
+
+msgid "Reprocessing…"
+msgstr "Wird erneut verarbeitet …"
+
+msgid "Catalogue reprocess finished."
+msgstr "Die erneute Verarbeitung des Katalogs ist abgeschlossen."
+
+msgid "Catalogue reprocess finished with errors."
+msgstr "Die erneute Verarbeitung des Katalogs wurde mit Fehlern abgeschlossen."
+
+msgid "Failed to load stock backgrounds."
+msgstr "Stock-Hintergründe konnten nicht geladen werden."
+
+msgid "Please write at least 10 characters."
+msgstr "Bitte geben Sie mindestens 10 Zeichen ein."
+
+msgid "API key is empty. Save a key first."
+msgstr "Der API-Schlüssel ist leer. Speichern Sie zuerst einen Schlüssel."
+
+msgid "Thanks — we read every message."
+msgstr "Vielen Dank – wir lesen jede Nachricht."
+
+msgid "API key is empty."
+msgstr "Der API-Schlüssel ist leer."
+
+msgid "Connected, but webhook registration failed: %s"
+msgstr "Verbunden, aber die Webhook-Registrierung ist fehlgeschlagen: %s"
+
+msgid "API did not return a webhook secret."
+msgstr "Die API hat kein Webhook-Secret zurückgegeben."
+
+msgid "Delivery %1$s (HTTP %2$s)"
+msgstr "Zustellung %1$s (HTTP %2$s)"
+
+msgid "Callback OK — signed ping delivered."
+msgstr "Callback erfolgreich – signierter Ping zugestellt."
+
+msgid "Not enough credits (balance %d)"
+msgstr "Nicht genügend Credits (Guthaben: %d)"
+
+msgid "Could not reach bgready: %s"
+msgstr "bgready ist nicht erreichbar: %s"
+

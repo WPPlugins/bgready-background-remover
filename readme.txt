@@ -4,7 +4,7 @@ Tags: woocommerce, background removal, product images, cutout, ecommerce
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.0
@@ -95,6 +95,9 @@ Activate this plugin from WordPress.org (or this zip). Settings migrate automati
 
 == Changelog ==
 
+= 1.7.1 =
+* Add: German translation (de_DE), including the Connect / consent screen.
+
 = 1.7.0 =
 * Add: one-click Connect bgready (free 25 credits) with explicit consent — no manual API key for public sites.
 * Add: ownership-proof verify route; GDPR redact on uninstall.
@@ -161,6 +164,9 @@ Activate this plugin from WordPress.org (or this zip). Settings migrate automati
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.7.1 =
+German translation (de_DE). No other changes.
 
 = 1.7.0 =
 One-click Connect (25 free credits). Manual API key remains under Advanced.
